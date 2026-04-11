@@ -1,3 +1,4 @@
+import React from "react";
 import type { Character } from "../types";
 
 type Props = {
@@ -6,32 +7,29 @@ type Props = {
 
 export function CharacterList({ characters }: Props) {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <div className="characters-grid">
       {characters.map((character) => (
-        <div
-          key={character.id}
-          style={{
-            background: "#1f2937",
-            color: "#fff",
-            borderRadius: 12,
-            padding: 12,
-          }}
-        >
-          <img
-            src={character.image}
-            alt={character.name}
-            style={{ width: "100%", borderRadius: 8 }}
-          />
-          <h3>{character.name}</h3>
-          <p>{character.species}</p>
-          <small>{character.status}</small>
-        </div>
+        <article key={character.id} className="character-card">
+          <div className="character-image-wrapper">
+            <img
+              src={character.image}
+              alt={character.name}
+              className="character-image"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="character-card-body">
+            <h3 className="character-name">{character.name}</h3>
+
+            <div className="character-meta">
+              <span className="character-meta-badge">{character.species}</span>
+              <span className="character-meta-badge secondary">
+                {character.status}
+              </span>
+            </div>
+          </div>
+        </article>
       ))}
     </div>
   );

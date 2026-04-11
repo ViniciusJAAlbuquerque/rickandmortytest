@@ -2,12 +2,23 @@ import { Request, Response, NextFunction } from "express";
 
 export function errorHandler(
   error: Error,
-  _: Request,
+  _req: Request,
   res: Response,
-  __: NextFunction
+  _next: NextFunction
 ) {
   console.error(error);
-  res.status(500).json({
-    message: "Erro interno no servidor",
+
+  const statusCode =
+    error.message.includes("obrigatórios") ||
+    error.message.includes("inválidos") ||
+    error.message.includes("Já existe") ||
+    error.message.includes("pelo menos")
+      ? 400
+      : error.message.includes("limitou")
+      ? 429
+      : 500;
+
+  res.status(statusCode).json({
+    message: error.message || "Erro interno no servidor",
   });
 }

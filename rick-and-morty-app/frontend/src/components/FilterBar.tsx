@@ -1,3 +1,5 @@
+import React from "react";
+
 type Props = {
   value: string;
   onChange: (value: string) => void;
@@ -5,20 +7,23 @@ type Props = {
 
 export function FilterBar({ value, onChange }: Props) {
   return (
-    <div style={{ marginBottom: 20 }}>
-      <input
-        type="text"
-        placeholder="Filtrar episódios pelo nome"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        style={{
-          width: "100%",
-          maxWidth: 400,
-          padding: 12,
-          borderRadius: 8,
-          border: "1px solid #ccc",
-        }}
-      />
+    <div className="filter-card">
+      <div className="filter-card-header">
+        <h2 className="filter-card-title">Filtros</h2>
+        <p className="filter-card-description">
+          Busque episódios pelo nome.
+        </p>
+      </div>
+
+      <div className="filter-card-body">
+        <input
+          type="text"
+          placeholder="Ex.: Pilot"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="filter-input"
+        />
+      </div>
     </div>
   );
 }

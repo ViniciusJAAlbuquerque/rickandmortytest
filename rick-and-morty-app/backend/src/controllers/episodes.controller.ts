@@ -4,17 +4,24 @@ import {
   getEpisodeDetails,
 } from "../services/rickAndMorty.service";
 
+function getSingleQueryParam(value: unknown): string | undefined {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value) && typeof value[0] === "string") return value[0];
+  return undefined;
+}
+
 export async function getEpisodesController(
   req: Request,
   res: Response,
   next: NextFunction
 ) {
   try {
-    const { page, name } = req.query;
+    const page = getSingleQueryParam(req.query.page);
+    const name = getSingleQueryParam(req.query.name);
 
     const data = await getEpisodes({
-      page: page as string | undefined,
-      name: name as string | undefined,
+      page,
+      name,
     });
 
     res.json(data);
@@ -29,7 +36,8 @@ export async function getEpisodeDetailsController(
   next: NextFunction
 ) {
   try {
-    const { id } = req.params;
+    const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+
     const data = await getEpisodeDetails(id);
     res.json(data);
   } catch (error) {

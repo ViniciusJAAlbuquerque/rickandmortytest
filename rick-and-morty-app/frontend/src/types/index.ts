@@ -3,6 +3,7 @@ export type Episode = {
   name: string;
   air_date: string;
   episode: string;
+  thumbnail?: string | null;
 };
 
 export type EpisodeListResponse = {
