@@ -31,34 +31,18 @@ SQLite (better-sqlite3)
 API externa
 https://rickandmortyapi.com/
 
-📂 Estrutura do projeto
-    rick-and-morty-app/
-├── backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── middlewares/
-│   │   └── db/
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── components/
-│   │   ├── api/
-│   │   ├── router/
-│   │   └── lib/
-│   └── package.json
  
 🔐 Funcionalidades
+
 🔑 Autenticação
+
 Cadastro de usuário
 Login com JWT
 Proteção de rotas
 Logout
 
 📺 Episódios
+
 Listagem com:
 Filtro por nome
 Ordenação por:
@@ -70,6 +54,7 @@ Skeleton loading
 Tratamento de erro
 
 📄 Detalhes do episódio
+
 Informações do episódio:
 Nome
 Código (S01E01)
@@ -89,6 +74,7 @@ Retry com backoff
 Cache por tempo (TTL)
 
 ▶️ Como rodar o projeto
+
 1. Clonar o repositório
 git clone https://github.com/ViniciusJAAlbuquerque/rickandmortytest.git
 cd rickandmortytest
@@ -124,6 +110,7 @@ GET /episodes	Listar episódios
 GET /episodes/:id	Detalhes do episódio
 
 🎨 Design
+
 O projeto segue um estilo visual inspirado em:
 shadcn/ui
 dashboards administrativos modernos
@@ -134,6 +121,7 @@ hierarquia visual
 responsividade
 
 🧠 Decisões técnicas
+
 Backend intermediário para evitar rate limit direto no frontend
 Uso de SQLite para simplicidade e portabilidade
 Separação clara entre:
@@ -144,6 +132,7 @@ Uso de hooks + useMemo para performance no frontend
 Estrutura pronta para escalar (ex: adicionar paginação real)
 
 🚧 Melhorias futuras
+
 Paginação real no backend
 Cache persistente (Redis)
 Refresh token
@@ -152,11 +141,13 @@ Dark mode toggle
 Deploy (Vercel + Render)
 
 👨‍💻 Autor
+
 Desenvolvido por:
 Vinicius Albuquerque
 💼 Desenvolvedor Fullstack
 🌐 Foco em React, Node e sistemas web escaláveis
 
 📄 Licença
+
 Este projeto é apenas para fins educacionais e testes técnicos.
 
